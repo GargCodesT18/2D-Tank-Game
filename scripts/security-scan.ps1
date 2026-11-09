@@ -8,7 +8,7 @@ $rules=@{
     'private-key'='-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'
     'credential-token'='\b(?:AKIA[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9]{32,})\b'
     'credential-assignment'='(?i)(?:password|api[_-]?key|access[_-]?token|client[_-]?secret)\s*[=:]\s*["''][^"''\s]{12,}["'']'
-    'developer-path'='(?i)[A-Z]:[\\/](?:Users[\\/][^\\/\s"''<>]+|5thsem[\\/])'
+    'developer-path'='(?i)(?:\b[A-Z]:[\\/][^\r\n"''<>]*|/(?:Users|home)/[^/\s"''<>]+/)'
     'email'='\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
 }
 $privateName=[Environment]::UserName
