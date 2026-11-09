@@ -54,7 +54,7 @@ Open **http://127.0.0.1:8080**. Use `verify` to preserve earlier release directo
 2. Create a lobby and share its invitation with five friends on other PCs, including a different network. Verify six connected slots, tank choices and readiness.
 3. Start; all players move/aim/fire. Confirm peers agree on cover damage, pickups, health and eliminations. Test Industrial, Desert and Urban across matches.
 4. Refresh within 45 seconds: same identity/health/match recovers without a duplicate slot. Disconnect over 45 seconds: slot removal, tank elimination and host migration occur as applicable.
-5. Finish/replay and verify real report outcomes and fresh statistics/health/readiness. Inspect console/server logs without recording tokens. Record actual URL, deploy ID/date, browser/device/network versions and results in `BROWSER_RELEASE_CHECKLIST.md`.
+5. Finish/replay and verify real report outcomes and fresh statistics/health/readiness. Inspect console/server logs without recording tokens. Record actual URL, deploy ID/date, browser/device/network versions and results in the [release checklist](BROWSER_RELEASE_CHECKLIST.md).
 
 Optional automated tests against your own deployed service:
 

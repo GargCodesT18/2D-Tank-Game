@@ -1,6 +1,6 @@
 # Architecture audit · browser release 2.0
 
-Inspected 2026-11-09: Maven configuration, production component boundaries, existing regression tests, v1.3 gameplay implementation and historical verification records. This directory has no Git metadata; changes were made in place without commits. Earlier desktop source, reports and release images were retained. The old README is copied to `DESKTOP_V1_3_README.md`.
+Inspected 2026-11-09: Maven configuration, production component boundaries, existing regression tests, v1.3 gameplay implementation and historical verification records. At the time of that implementation audit, the directory had no Git metadata and changes were made in place without commits. Earlier desktop source was retained; the [six-player implementation history](SIX_PLAYER_IMPLEMENTATION.md) documents its architecture. Historical internal reports and release images are retained locally and are intentionally excluded from Git.
 
 The original JavaFX Canvas/screens, TCP sockets and `tankarena://` links cannot execute in modern browsers. Existing `GameWorld`, models, maps, AI/navigation, swept projectiles, damage, regeneration and statistics already implement the gameplay. The release preserves their rules and balance.
 
@@ -14,4 +14,10 @@ One executable Java JAR contains frontend/dependencies. No database, account ser
 
 Code review covered permissions, phase transitions, capability leaks, stale input/replay, output queues, callbacks, shutdown and packaging. Tests found and fixed strict JSON exception handling, incomplete rejected-upgrade callbacks and endpoint visibility. A JDK test-cleanup close race was corrected without disabling assertions/tests. Legacy TLS test executable suffixes now follow the current OS for Linux builds.
 
-Evidence: 129 Maven tests pass, including 31 browser backend cases; both Chrome and Edge passed 15 end-to-end checks. See `BROWSER_TEST_REPORT.md` and `BROWSER_RELEASE_CHECKLIST.md`. Local passes do not establish public deployment acceptance.
+Evidence: the release verification recorded 129 passing Maven tests, including 31 browser backend cases; both Chrome and Edge passed 15 end-to-end checks. See the [verification summary](BROWSER_RELEASE_CHECKLIST.md#verification-summary) and [release checklist](BROWSER_RELEASE_CHECKLIST.md). Detailed internal reports and generated evidence are intentionally excluded from Git. Local passes do not establish public deployment acceptance.
+
+## Security and privacy
+
+The Java server validates actions, owns gameplay state and binds each player identity to its connection. The browser protocol uses bounded JSON, increasing command sequence numbers, match epochs, owner permissions and expiring invitation/recovery capabilities. Exact Origin/Host checks restrict WebSocket access to the configured deployment origin. Input expiry, rate limits and bounded output queues limit stale controls and per-connection resource use.
+
+Invitations use a URL fragment that the frontend clears; recovery credentials stay in the tab's session storage. The application does not use peer-to-peer connections or include player network addresses in game state. Hosting infrastructure still processes transport addresses. HTTPS/WSS depends on the actual hosting proxy and must be verified after deployment. These safeguards do not establish a general security guarantee; see the [remaining release gates](BROWSER_RELEASE_CHECKLIST.md) and [deployment checks](DEPLOYMENT.md#public-verification--friend-test).

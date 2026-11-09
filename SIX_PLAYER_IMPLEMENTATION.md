@@ -2,6 +2,8 @@
 
 Date: 6 November 2026. Java 17 / JavaFX 17.0.12 / Maven / authoritative TCP simulation.
 
+This is the historical desktop/TCP implementation record. For the current browser release, use the [README](README.md), [browser architecture](BROWSER_ARCHITECTURE_AUDIT.md) and [Render deployment guide](DEPLOYMENT.md). Paths under `verification/` and `target/` below describe local generated evidence or historical build outputs; these files are intentionally excluded from Git and are not repository download links.
+
 ## Source verification and baseline
 
 Inspected the supplied audit, Maven configuration, application/navigation/layout code, screens and stylesheet, simulation/entities, audio, networking, rooms, tests and launch scripts. The source was the authority where the audit differed from implementation. Actual tank classes remain Assault, Scout, Guardian and Sniper.
@@ -68,7 +70,7 @@ Original single-player maps, tank statistics, AI parameters and controls remain 
 
 Audio/music toggles, supported volume controls, fullscreen and reduced menu motion persist in a local properties file. Unavailable audio devices remain safe; volume sliders are disabled when gain control is unavailable. Clip acquisition failures release resources. Garage/settings content can scroll at smaller window sizes.
 
-The Windows packaging script runs regression tests, collects only the three Windows JavaFX runtime jars, and uses Java 17 `jpackage`/`jlink` to create a directory application image. It retains the runtime's Java launcher for diagnostics and dedicated-server use. The build cache path is project-relative. Assets/dependency notes are in `ASSETS_AND_LICENSES.md`.
+The Windows packaging script runs regression tests, collects only the three Windows JavaFX runtime jars, and uses Java 17 `jpackage`/`jlink` to create a directory application image. It retains the runtime's Java launcher for diagnostics and dedicated-server use. The build cache path is project-relative. See the tracked [assets and dependency notices](ASSETS_AND_LICENSES.md).
 
 ## Automated verification
 

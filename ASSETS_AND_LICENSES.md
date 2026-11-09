@@ -6,7 +6,7 @@ The browser frontend adds original HTML/CSS, Canvas tank/map artwork, bounded co
 
 Added runtime libraries: Eclipse Jetty 12.0.40 (Apache 2.0 / EPL 2.0 dual licensing), Gson 2.13.2 (Apache 2.0), SLF4J API 2.0.17 (MIT), and Error Prone annotations 2.41.0 (Apache 2.0, transitively from Gson). Maven's dependency tree records exact transitive versions. OpenJFX remains required by the existing model/rendering types even though the browser server never starts a toolkit. See the upstream projects' license notices before redistributing binaries. The shaded JAR does not bundle a Java runtime; hosting supplies a patched Java 17 JDK/JRE.
 
-The executable JAR starts `WebServerMain`. It serves only its browser asset allowlist, catalog and health endpoint; it does not serve repository documents, source code, private archives or verification profiles. `BROWSER_TEST_REPORT.md` records executed dependency-audit results.
+The executable JAR starts `WebServerMain`. It serves only its browser asset allowlist, catalog and health endpoint; it does not serve repository documents, source code, private archives or verification profiles. The tracked [verification summary](BROWSER_RELEASE_CHECKLIST.md#verification-summary) records the dependency-audit outcome; detailed internal reports are intentionally excluded from Git.
 
 ## Preserved desktop releases
 

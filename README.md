@@ -2,7 +2,7 @@
 
 Tank Arena runs in a desktop browser with a Java 17 authoritative server. One Java application serves the HTML5 Canvas frontend and WebSocket multiplayer endpoint. Players need Chrome or Edge; they do not install Java, enter addresses, or configure ports.
 
-The browser release reuses the existing Java `GameWorld`, tank statistics, AI/pathfinding, collision, pickups, regeneration, six arenas and combat statistics. The earlier JavaFX/TCP application and release images are preserved. Its historical instructions are in [DESKTOP_V1_3_README.md](DESKTOP_V1_3_README.md); those desktop networking instructions do not apply to this browser release.
+The browser release reuses the existing Java `GameWorld`, tank statistics, AI/pathfinding, collision, pickups, regeneration, six arenas and combat statistics. The earlier JavaFX/TCP implementation is described in the [six-player implementation history](SIX_PLAYER_IMPLEMENTATION.md). Its desktop networking instructions do not apply to this browser release; use the [Render deployment guide](DEPLOYMENT.md) for public browser play. Historical desktop release images and internal reports are retained locally and are not included in Git.
 
 ## Build and play locally
 
@@ -67,10 +67,10 @@ node scripts/dependency-audit.mjs
 
 Browser checks require Node 22+, installed Chrome/Edge and a running game server. They launch isolated headless browser profiles, exercise real controls, six independent browser sessions and refresh recovery, inspect console errors, capture screenshots and save timing measurements. They do not prove public-network availability, physical-device input or audible sound quality. Windows tests require OS access to its secure entropy source; a restricted sandbox may fail token initialization. Keep `SecureRandom` enabled.
 
-- [Browser test report](BROWSER_TEST_REPORT.md)
-- [Browser security audit](BROWSER_SECURITY_AUDIT.md)
+- [Verification summary](BROWSER_RELEASE_CHECKLIST.md#verification-summary)
+- [Architecture, security and privacy](BROWSER_ARCHITECTURE_AUDIT.md#security-and-privacy)
 - [Final release checklist](BROWSER_RELEASE_CHECKLIST.md)
 - [Deployment and friend-testing guide](DEPLOYMENT.md)
 - [Assets and dependency notices](ASSETS_AND_LICENSES.md)
 
-Historical v1.3 gameplay, TLS/TCP and desktop reports remain available for comparison; their earlier PASS entries are not evidence of browser deployment.
+Detailed internal reports, browser profiles and generated evidence are intentionally excluded from Git. The tracked checklist summarizes the recorded verification and the remaining public-deployment checks. Historical desktop PASS entries are not evidence of browser deployment.
