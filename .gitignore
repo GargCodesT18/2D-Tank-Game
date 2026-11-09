@@ -1,0 +1,94 @@
+# ============================================================
+# TANK ARENA v2.0 — GITIGNORE
+# Java | Maven | HTML5 Canvas | WebSockets | Render
+# ============================================================
+
+# 1. Maven / Java build outputs
+/target/
+*.class
+*.jar
+*.war
+*.ear
+*.hprof
+*.log
+
+# 2. Local dependencies and generated tools
+/dependencies/
+/.render-tools/
+
+# 3. Local testing and security evidence
+/verification/
+/.security-evidence/
+/report.html
+
+# 4. Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+*.local.properties
+*.p12
+*.pfx
+*.jks
+*.key
+*.pem
+*.keystore
+
+# 5. IDE configurations
+.idea/
+.vscode/
+*.iml
+*.code-workspace
+
+# 6. Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 7. Temporary files and caches
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
+node_modules/
+npm-debug.log*
+
+# 8. Private historical project reports
+/JAVA_TANK_GAME_COMPLETE_AUDIT.md
+/Tank_Arena_Project_Analysis_Report.pdf
+/DESKTOP_V1_3_README.md
+/JAVA_RUNTIME_VERIFICATION.md
+
+# 9. Internal security and testing reports
+/SECURITY_PRIVACY_AUDIT.md
+/SECURITY_TEST_REPORT.md
+/BROWSER_SECURITY_AUDIT.md
+/BROWSER_TEST_REPORT.md
+/GAMEPLAY_VERIFICATION.md
+/RELEASE_SECURITY_CHECKLIST.md
+
+# 10. Local deployment overrides
+/render.local.yaml
+/railway.local.json
+
+# ============================================================
+# KEEP TRACKED IN GITHUB:
+#
+# src/
+# scripts/
+# .mvn/ (if required)
+# pom.xml
+# render.yaml
+# railway.json (optional)
+# README.md
+# DEPLOYMENT.md
+# ASSETS_AND_LICENSES.md
+# BROWSER_ARCHITECTURE_AUDIT.md
+# BROWSER_RELEASE_CHECKLIST.md
+# SIX_PLAYER_IMPLEMENTATION.md
+# .env.example
+# .gitattributes
+# ============================================================

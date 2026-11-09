@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: tank-arena
+    runtime: node
+    plan: 0.5c-512mb
+    numInstances: 1
+    buildCommand: node scripts/render-build.mjs
+    startCommand: bash scripts/render-start.sh
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: TANKARENA_MODE
+        value: production
+      - key: TANKARENA_BEHIND_TLS_PROXY
+        value: "true"
+      - key: TANKARENA_WEB_BIND
+        value: 0.0.0.0
+      - key: TANKARENA_MAX_CONNECTIONS
+        value: "48"
+      - key: TANKARENA_MAX_ROOMS
+        value: "8"

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101918">
+  <meta name="description" content="Tank Arena. Tactical tank combat in your browser. Create a private six-player arena or take on the AI.">
+  <title>Tank Arena · Browser Command</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button id="brand" class="brand" aria-label="Tank Arena main menu"><span class="brand-mark">▰</span><span>TANK<span class="brand-light">ARENA</span><small>BROWSER COMMAND / 02</small></span></button>
+  <div class="header-right"><span id="connection" class="status">CONNECTING</span><button id="settings" class="quiet">SETTINGS <span aria-hidden="true">⚙</span></button></div>
+</header>
+<main>
+  <section id="menu" class="menu-view">
+    <div class="hero">
+      <div><p class="eyebrow"><span class="square"></span> TACTICAL COMBAT. SHARED BATTLEFIELD.</p><h1>HOLD YOUR<br><em>GROUND.</em></h1><p class="intro">Choose your armor. Find your angle.<br>Be the last tank standing.</p></div>
+      <div class="brief"><span class="section-number">FIELD BRIEF / 001</span><p>Private battles for up to six commanders.<br>One invitation. One arena. Every shot counts.</p><div class="brief-tags"><span>6 PLAYERS</span><span>6 ARENAS</span><span>4 CLASSES</span></div></div>
+    </div>
+    <div class="operation-grid">
+      <section class="panel loadout"><div class="section-title"><h2><span>01</span> YOUR LOADOUT</h2><span class="muted">SELECT A CLASS</span></div>
+        <div id="tank-cards" class="tank-grid" role="group" aria-label="Tank class"></div>
+        <div class="pilot-row"><label for="name">CALLSIGN <span class="muted">Optional nickname</span></label><input id="name" maxlength="20" placeholder="Commander" autocomplete="off" spellcheck="false"></div>
+        <div class="section-title arena-title"><h2><span>02</span> THE BATTLEFIELD</h2><span id="map-size" class="muted"></span></div>
+        <div class="map-area"><canvas id="map-preview" width="560" height="230" aria-label="Selected arena preview"></canvas><div class="map-overlay"><span id="map-label"></span><small id="map-description"></small></div></div>
+        <label class="sr-only" for="map">Arena</label><select id="map"></select>
+      </section>
+      <section class="panel operation"><div class="section-title"><h2><span>03</span> YOUR OPERATION</h2><span class="muted">CHOOSE A MODE</span></div>
+        <div class="mode-list" role="group" aria-label="Game mode">
+          <button class="mode active" data-mode="solo" aria-pressed="true"><span class="mode-symbol">◎</span><span><strong>SOLO SKIRMISH</strong><small>Train against adaptive AI opponents</small></span><span class="mode-arrow">↗</span></button>
+          <button class="mode" data-mode="create" aria-pressed="false"><span class="mode-symbol">⊞</span><span><strong>CREATE PRIVATE LOBBY</strong><small>Invite your friends. Up to six players.</small></span><span class="mode-arrow">↗</span></button>
+          <button class="mode" data-mode="join" aria-pressed="false"><span class="mode-symbol">↳</span><span><strong>JOIN A LOBBY</strong><small>Enter an invitation from your commander</small></span><span class="mode-arrow">↗</span></button>
+        </div>
+        <div id="solo-options" class="option-row"><label>AI DIFFICULTY<select id="difficulty"><option value="EASY">Easy · Cadet</option><option value="NORMAL" selected>Normal · Veteran</option><option value="HARD">Hard · Ace</option></select></label><label>OPPONENTS<select id="bots"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+        <div id="join-options" hidden><label for="invitation">INVITATION LINK</label><input id="invitation" maxlength="512" placeholder="Paste your private invitation" autocomplete="off" spellcheck="false"><p class="helper">Invitations expire after 30 minutes. Ask the host for a new link if yours has expired.</p></div>
+        <div class="deploy-bottom"><p id="mode-note" class="helper">One commander. Three hostile tanks. Ten minutes to claim the arena.</p><button id="deploy" class="primary" disabled><span>DEPLOY TO BATTLE</span><span>→</span></button><p class="privacy-note">Play in your browser. No downloads. No accounts.</p></div>
+      </section>
+    </div>
+    <div class="field-manual"><span class="eyebrow">FIELD MANUAL</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span><kbd>↖</kbd> MOUSE TO AIM</span><span><kbd>LMB</kbd> HOLD TO FIRE</span><span><kbd>ESC</kbd> PAUSE / OPTIONS</span></div>
+  </section>
+
+  <section id="lobby" class="lobby-view" hidden>
+    <div class="page-heading"><div><p class="eyebrow">PRIVATE OPERATIONS / STAGING AREA</p><h1>ASSEMBLE YOUR <em>SQUAD.</em></h1><p class="intro">Choose your armor, ready up, and wait for the host to deploy.</p></div><button id="leave-lobby" class="quiet danger">LEAVE LOBBY ↗</button></div>
+    <div class="lobby-grid"><section class="panel"><div class="section-title"><h2>COMMAND ROSTER</h2><span id="player-count" class="muted"></span></div><div id="roster" class="roster"></div>
+      <div class="option-row"><label>YOUR TANK<select id="lobby-tank"></select></label><button id="ready" class="primary">READY UP</button></div>
+      <p class="helper">All connected players must be ready. The host can deploy with 2–6 players.</p>
+    </section><section class="panel lobby-command"><div class="section-title"><h2>BATTLE ORDERS</h2><span id="host-label" class="muted"></span></div><canvas id="lobby-preview" width="560" height="230" aria-label="Lobby arena preview"></canvas><label for="lobby-map">SELECTED ARENA</label><select id="lobby-map"></select>
+      <div id="invite-controls"><button id="copy-invite" class="secondary">COPY INVITATION ↗</button><label class="sr-only" for="invite-link">Private invitation</label><input id="invite-link" readonly placeholder="Generate a new invitation"><button id="new-invite" class="text-button">Generate a new link</button><p id="invite-expiry" class="helper">Only share this link with your squad.</p></div>
+      <button id="start" class="primary" disabled><span>DEPLOY SQUAD</span><span>→</span></button><p id="lobby-note" class="helper"></p>
+    </section></div>
+  </section>
+
+  <section id="battle" hidden>
+    <div class="battle-heading"><div><span id="battle-mode" class="eyebrow">LIVE OPERATION</span><h2 id="battle-map"></h2></div><div class="battle-top"><span id="battle-clock">00:00</span><span id="alive"></span><button id="options" class="quiet">OPTIONS <kbd>ESC</kbd></button></div></div>
+    <div id="battle-stage" class="battle-stage"><canvas id="game" tabindex="0" aria-label="Tank Arena battlefield. W A S D to move, mouse to aim, left mouse button to fire. Escape opens options."></canvas><div id="battle-banner" class="battle-banner" hidden></div><div class="crosshair-label">LIVE FIELD VIEW</div><div id="recovery-banner" class="recovery-banner" hidden></div></div>
+    <div class="hud"><div class="health-section"><div><span id="hud-name">COMMANDER</span><strong id="health-text">100 / 100</strong></div><div class="health-track"><div id="health-bar"></div></div><small id="regen"></small></div><div class="hud-stat"><small>ELIMINATIONS</small><strong id="kills">0</strong></div><div class="hud-stat"><small>DAMAGE</small><strong id="damage">0</strong></div><div class="hud-stat"><small>WEAPON</small><strong id="weapon">READY</strong></div><div class="hud-stat boosts"><small>ACTIVE SUPPLIES</small><strong id="boosts">—</strong></div></div>
+    <div class="battle-footer"><span><kbd>W A S D</kbd> MOVE <kbd>LMB</kbd> FIRE <kbd>ESC</kbd> OPTIONS</span><span id="battle-detail">Stay behind cover. Watch your flanks.</span></div>
+  </section>
+
+  <section id="results" class="results-view" hidden><p class="eyebrow">OPERATION COMPLETE / AFTER-ACTION REPORT</p><h1 id="outcome"></h1><p id="result-summary" class="intro"></p><div id="result-stats" class="result-stats"></div><div class="panel result-table"><table><caption>Combat ranking · winner first, then eliminations and damage</caption><thead><tr><th>RANK / COMMANDER</th><th>CLASS</th><th>ELIMS</th><th>DAMAGE</th><th>ACCURACY</th><th>SUPPLIES</th></tr></thead><tbody id="result-rows"></tbody></table></div><div class="result-actions"><button id="replay" class="primary">PLAY AGAIN →</button><button id="result-menu" class="secondary">MAIN MENU</button></div><p id="replay-note" class="helper"></p></section>
+</main>
+<footer id="footer"><span>TANK ARENA <b>02</b></span><span>BUILT FOR THE BATTLE. READY IN YOUR BROWSER.</span><span>NO ACCOUNTS · PRIVATE LOBBIES</span></footer>
+<dialog id="settings-dialog"><form method="dialog"><div class="section-title"><h2>FIELD SETTINGS</h2><button class="quiet" aria-label="Close settings">✕</button></div><p id="settings-note" class="helper">Fine-tune your field view.</p><label class="setting-line">SOUND EFFECTS<input id="sound" type="checkbox" checked></label><label class="setting-line">VOLUME<input id="volume" type="range" min="0" max="100" value="45"></label><label class="setting-line">EFFECTS<select id="quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label class="setting-line">REDUCED MOTION<input id="reduced-motion" type="checkbox"></label><div class="controls-note"><p><kbd>W A S D</kbd> Move · <kbd>MOUSE</kbd> Aim · <kbd>LMB</kbd> Fire</p><p>Health regenerates after 6 seconds without damage, up to 70%. Collect repair supplies for a full recovery.</p><p>Solo pauses while options are open. Multiplayer continues.</p></div><button class="primary">RETURN TO FIELD →</button></form><button id="leave-game" class="text-button danger" hidden>Leave this operation</button></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p class="noscript">Tank Arena needs JavaScript enabled to render the battlefield and connect to your game.</p></noscript>
+</body>
+</html>
