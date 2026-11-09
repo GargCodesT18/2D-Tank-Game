@@ -1,8 +1,17 @@
 # Tank Arena · Browser Release 2.0
 
-Tank Arena runs in a desktop browser with a Java 17 authoritative server. One Java application serves the HTML5 Canvas frontend and WebSocket multiplayer endpoint. Players need Chrome or Edge; they do not install Java, enter addresses, or configure ports.
+**[Play Live — Tank Arena](https://tank-arena-c7jo.onrender.com)**
+
+Tank Arena is deployed on **Render** and runs in a desktop browser with a Java 17 authoritative server. One Java application serves the HTML5 Canvas frontend and WebSocket multiplayer endpoint. Players need Chrome or Edge; they do not install Java, enter addresses, or configure ports.
 
 The browser release reuses the existing Java `GameWorld`, tank statistics, AI/pathfinding, collision, pickups, regeneration, six arenas and combat statistics. The earlier JavaFX/TCP implementation is described in the [six-player implementation history](SIX_PLAYER_IMPLEMENTATION.md). Its desktop networking instructions do not apply to this browser release; use the [Render deployment guide](DEPLOYMENT.md) for public browser play. Historical desktop release images and internal reports are retained locally and are not included in Git.
+
+## Deployment status
+
+- **Render build:** successful.
+- **Java browser server:** started successfully.
+- **HTTPS application URL:** [available here](https://tank-arena-c7jo.onrender.com).
+- **Pending verification:** browser gameplay on the deployed application and cross-network multiplayer, including six-player matches. Successful deployment alone does not verify complete gameplay or multiplayer behavior.
 
 ## Build and play locally
 
@@ -42,9 +51,9 @@ Solo also pauses when the tab is hidden. Multiplayer continues during options, f
 
 ## Public HTTPS deployment
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md) for **Render**. `render.yaml` supplies one Web Service, a custom Java/Maven bootstrap, executable JAR startup and a health check. Choose the Node runtime and supplied commands; Java runs the game. The start script uses Render's public URL automatically. This no-Docker bootstrap needs its first Linux/Render build verified. `.env.example` documents environment variables. `railway.json` is retained only as an alternative hosting configuration.
+Follow [DEPLOYMENT.md](DEPLOYMENT.md) for **Render**. `render.yaml` supplies one Web Service, a custom Java/Maven bootstrap, executable JAR startup and a health check. Choose the Node runtime and supplied commands; Java runs the game. The start script uses Render's public URL automatically. `.env.example` documents environment variables. `railway.json` is retained only as an alternative hosting configuration.
 
-Public deployment and play from different networks require a real hosting account and a tested URL. They are not implied by passing local tests. No hosting credentials or deployed public URL were available during this implementation.
+The application is now available at [https://tank-arena-c7jo.onrender.com](https://tank-arena-c7jo.onrender.com). The successful Render build and server startup establish deployment availability; browser gameplay and multiplayer across different networks still require verification on this deployment.
 
 ## Architecture and limits
 
